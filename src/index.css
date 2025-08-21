@@ -4,4 +4,53 @@
 
 @theme {
   --font-bree: "Bree Serif", serif;
+  
+  /* Color Palette */
+  --color-cream: #FFF8E7;
+  --color-navy: #2C3E50;
+  --color-red: #E74C3C;
+  --color-green: #27AE60;
+  
+  /* Semantic Colors */
+  --color-background: var(--color-cream);
+  --color-text: var(--color-navy);
+  --color-primary: var(--color-red);
+  --color-success: var(--color-green);
+}
+
+/* Global Styles */
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+    font-family: var(--font-bree);
+    line-height: 1.6;
+  }
+  
+  /* Spacing System (8px base) */
+  :root {
+    --space-1: 0.5rem;  /* 8px */
+    --space-2: 1rem;    /* 16px */
+    --space-3: 1.5rem;  /* 24px */
+    --space-4: 2rem;    /* 32px */
+    --space-5: 2.5rem;  /* 40px */
+    --space-6: 3rem;    /* 48px */
+    --space-8: 4rem;    /* 64px */
+    --space-10: 5rem;   /* 80px */
+    --space-12: 6rem;   /* 96px */
+    --space-16: 8rem;   /* 128px */
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .text-cream { color: var(--color-cream); }
+  .text-navy { color: var(--color-navy); }
+  .text-red { color: var(--color-red); }
+  .text-green { color: var(--color-green); }
+  
+  .bg-cream { background-color: var(--color-cream); }
+  .bg-navy { background-color: var(--color-navy); }
+  .bg-red { background-color: var(--color-red); }
+  .bg-green { background-color: var(--color-green); }
 }
