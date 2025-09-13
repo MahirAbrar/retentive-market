@@ -98,15 +98,6 @@ export const Download: React.FC = () => {
             </div>
           ))}
         </div>
-        
-        <div className="text-center mt-12">
-          <Button variant="ghost" size="lg">
-            Try in Browser →
-          </Button>
-          <p className="text-sm text-navy text-opacity-60 mt-4">
-            No download required • Works on all devices
-          </p>
-        </div>
       </Container>
     </section>
   );

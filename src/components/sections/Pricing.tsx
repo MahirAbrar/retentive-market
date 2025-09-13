@@ -19,29 +19,46 @@ export const Pricing: React.FC = () => {
       price: '$0',
       period: '14 days',
       features: [
-        'Unlimited flashcards',
-        'All learning modes',
-        'Basic statistics',
+        'Full access to all features',
+        'Unlimited topics & subtopics',
+        'Advanced statistics',
         'Mobile & desktop sync',
+        'Offline mode',
+        'Export your data',
         'No credit card required'
       ],
       ctaText: 'Start Free Trial'
     },
     {
-      name: 'Premium',
+      name: 'Monthly',
       price: '$3',
-      period: 'per month',
+      period: 'month',
       features: [
-        'Everything in Free Trial',
+        'Full access to all features',
+        'Unlimited topics & subtopics',
         'Advanced statistics',
-        'Unlimited topics',
-        'Import/Export decks',
-        'Priority support',
+        'Mobile & desktop sync',
         'Offline mode',
-        'Custom themes'
+        'Export your data',
+        'Cancel anytime'
       ],
       highlighted: true,
-      ctaText: 'Go Premium'
+      ctaText: 'Go Monthly'
+    },
+    {
+      name: 'Annual',
+      price: '$30',
+      period: 'year',
+      features: [
+        'Full access to all features',
+        'Unlimited topics & subtopics',
+        'Advanced statistics',
+        'Mobile & desktop sync',
+        'Offline mode',
+        'Export your data',
+        'Save $6 per year'
+      ],
+      ctaText: 'Go Annual'
     }
   ];
   
@@ -57,7 +74,7 @@ export const Pricing: React.FC = () => {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {tiers.map((tier, index) => (
             <Card 
               key={index} 
@@ -111,11 +128,6 @@ export const Pricing: React.FC = () => {
           ))}
         </div>
         
-        <div className="text-center mt-12">
-          <p className="text-navy text-opacity-60">
-            Annual billing available at <span className="font-bold">$30/year</span> (save $6)
-          </p>
-        </div>
       </Container>
     </section>
   );

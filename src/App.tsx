@@ -1,11 +1,11 @@
-import React from 'react'
-import { Header } from './components/layout/Header'
-import { Footer } from './components/layout/Footer'
-import { Hero } from './components/sections/Hero'
-import { Features } from './components/sections/Features'
-import { HowItWorks } from './components/sections/HowItWorks'
-import { Pricing } from './components/sections/Pricing'
-import { Download } from './components/sections/Download'
+import { Header } from "./components/layout/Header";
+import { Footer } from "./components/layout/Footer";
+import { Hero } from "./components/sections/Hero";
+import { Features } from "./components/sections/Features";
+import { HowItWorks } from "./components/sections/HowItWorks";
+import { Transformation } from "./components/sections/Transformation";
+import { Pricing } from "./components/sections/Pricing";
+import { Download } from "./components/sections/Download";
 
 function App() {
   return (
@@ -15,12 +15,13 @@ function App() {
         <Hero />
         <Features />
         <HowItWorks />
+        <Transformation />
         <Pricing />
         <Download />
       </main>
       <Footer />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

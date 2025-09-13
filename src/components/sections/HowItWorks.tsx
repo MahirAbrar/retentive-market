@@ -12,22 +12,27 @@ export const HowItWorks: React.FC = () => {
     {
       number: 1,
       title: 'Create Topics',
-      description: 'Organize your learning material into topics and subjects that make sense to you.'
+      description: 'Organize your knowledge into main subjects that you want to master.'
     },
     {
       number: 2,
-      title: 'Add Questions',
-      description: 'Create flashcards with questions and answers, or import from existing decks.'
+      title: 'Add Subtopics',
+      description: 'Break down complex topics into bite-sized, manageable subtopics.'
     },
     {
       number: 3,
-      title: 'Start Learning',
-      description: 'Review cards at scientifically optimized intervals to maximize retention.'
+      title: 'Study Your Subtopics',
+      description: 'Review your original content and materials at the perfect moments for maximum retention.'
     },
     {
       number: 4,
-      title: 'Track Progress',
-      description: 'Monitor your learning with detailed statistics and beautiful visualizations.'
+      title: 'Review at Optimal Times',
+      description: 'Our algorithm tells you exactly when to review for maximum retention.'
+    },
+    {
+      number: 5,
+      title: 'Ace Everything!',
+      description: 'Ace your exams! Ace your work! Ace your studies! Become unstoppable.'
     }
   ];
   
@@ -38,12 +43,15 @@ export const HowItWorks: React.FC = () => {
           <h2 className="text-3xl md:text-4xl font-bree font-bold text-navy mb-4">
             How It Works
           </h2>
-          <p className="text-xl text-navy text-opacity-70 max-w-2xl mx-auto">
-            Get started in minutes with our simple 4-step process
+          <p className="text-xl text-navy text-opacity-70 max-w-2xl mx-auto mb-3">
+            Transform into a learning superhuman with our science-backed method
+          </p>
+          <p className="text-lg text-red font-bold">
+            Become the person everyone thinks has superhuman memory!
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
           {steps.map((step, index) => (
             <div key={index} className="relative">
               {/* Connection Line (hidden on mobile and last item) */}
