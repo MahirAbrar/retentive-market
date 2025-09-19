@@ -28,3 +28,9 @@ how-tos.md
 how-tos/
 todo.md
 humantodo.md
+
+# Environment Variables
+.env
+.env.local
+.env.production
+.env.development

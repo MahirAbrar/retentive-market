@@ -1,6 +1,8 @@
 import React from 'react';
 import { Container } from '../layout/Container';
 import { Card } from '../ui/Card';
+import { motion } from 'framer-motion';
+import { FadeInView } from '../animations/FadeInView';
 
 interface Feature {
   title: string;
@@ -42,30 +44,69 @@ export const Features: React.FC = () => {
   return (
     <section id="features" className="py-20 bg-white">
       <Container>
-        <div className="text-center mb-12">
+        <FadeInView className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bree font-bold text-navy mb-4">
             Why Choose Retentive?
           </h2>
           <p className="text-xl text-navy text-opacity-70 max-w-2xl mx-auto">
             Built on cognitive science with a delightful user experience
           </p>
-        </div>
+        </FadeInView>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <motion.div 
+          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={{
+            visible: {
+              transition: {
+                staggerChildren: 0.15
+              }
+            }
+          }}
+        >
           {features.map((feature, index) => (
-            <Card key={index} hover className="text-center">
-              <div className="flex justify-center mb-4">
-                {feature.icon}
-              </div>
-              <h3 className="text-xl font-bree font-bold text-navy mb-3">
-                {feature.title}
-              </h3>
-              <p className="text-navy text-opacity-70">
-                {feature.description}
-              </p>
-            </Card>
+            <motion.div
+              key={index}
+              variants={{
+                hidden: { opacity: 0, y: 50, scale: 0.9 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  transition: {
+                    duration: 0.5,
+                    ease: [0.17, 0.55, 0.55, 1]
+                  }
+                }
+              }}
+              whileHover={{ 
+                y: -10,
+                scale: 1.02,
+                transition: { duration: 0.2 }
+              }}
+            >
+              <Card hover className="text-center h-full">
+                <motion.div 
+                  className="flex justify-center mb-4"
+                  whileHover={{ 
+                    rotate: [0, -10, 10, -10, 0],
+                    transition: { duration: 0.5 }
+                  }}
+                >
+                  {feature.icon}
+                </motion.div>
+                <h3 className="text-xl font-bree font-bold text-navy mb-3">
+                  {feature.title}
+                </h3>
+                <p className="text-navy text-opacity-70">
+                  {feature.description}
+                </p>
+              </Card>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </Container>
     </section>
   );

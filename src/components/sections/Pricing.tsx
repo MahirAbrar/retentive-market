@@ -2,6 +2,8 @@ import React from 'react';
 import { Container } from '../layout/Container';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
+import { motion } from 'framer-motion';
+import { FadeInView } from '../animations/FadeInView';
 
 interface PricingTier {
   name: string;
@@ -65,20 +67,50 @@ export const Pricing: React.FC = () => {
   return (
     <section id="pricing" className="py-20 bg-white">
       <Container>
-        <div className="text-center mb-12">
+        <FadeInView className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bree font-bold text-navy mb-4">
             Simple, Transparent Pricing
           </h2>
           <p className="text-xl text-navy text-opacity-70 max-w-2xl mx-auto">
             Start with a free trial, upgrade when you're ready
           </p>
-        </div>
+        </FadeInView>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <motion.div 
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={{
+            visible: {
+              transition: {
+                staggerChildren: 0.15
+              }
+            }
+          }}
+        >
           {tiers.map((tier, index) => (
+            <motion.div
+              key={index}
+              variants={{
+                hidden: { opacity: 0, y: 40 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: {
+                    duration: 0.5,
+                    ease: [0.17, 0.55, 0.55, 1]
+                  }
+                }
+              }}
+              whileHover={{ 
+                y: tier.highlighted ? -15 : -10,
+                scale: tier.highlighted ? 1.05 : 1.03,
+                transition: { duration: 0.2 }
+              }}
+            >
             <Card 
-              key={index} 
-              className={`relative ${tier.highlighted ? 'border-2 border-red' : ''}`}
+              className={`relative h-full ${tier.highlighted ? 'border-2 border-red' : ''}`}
             >
               {tier.highlighted && (
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
@@ -125,8 +157,9 @@ export const Pricing: React.FC = () => {
                 {tier.ctaText}
               </Button>
             </Card>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
         
       </Container>
     </section>
